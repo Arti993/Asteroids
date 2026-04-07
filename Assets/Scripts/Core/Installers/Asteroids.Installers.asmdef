@@ -1,0 +1,23 @@
+{
+    "name": "Asteroids.Installers",
+    "rootNamespace": "",
+    "references": [
+        "GUID:55b9a94499a13e34d890be7bd47587cd",
+        "GUID:307f8cbb10036304088af01178f30533",
+        "GUID:f867c04588477a54a9ca752d655fe8ac",
+        "GUID:6cd2bac51b11785438f27629ca0c0f85",
+        "GUID:4c6c970263740fc4a8d0a5fa744b7609",
+        "GUID:0d8beb7f090555447a6cf5ce9e54dbb4",
+        "GUID:f51ebe6a0ceec4240a699833d6309b23",
+        "GUID:f4e3d2c1b0a9787654321098abcdef12"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

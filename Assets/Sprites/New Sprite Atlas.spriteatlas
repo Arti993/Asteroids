@@ -1,0 +1,145 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: New Sprite Atlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings:
+    - serializedVersion: 3
+      m_BuildTarget: DefaultTexturePlatform
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: -1
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 0
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    - serializedVersion: 3
+      m_BuildTarget: WebGL
+      m_MaxTextureSize: 1024
+      m_ResizeAlgorithm: 0
+      m_TextureFormat: 12
+      m_TextureCompression: 1
+      m_CompressionQuality: 50
+      m_CrunchedCompression: 0
+      m_AllowsAlphaSplitting: 0
+      m_Overridden: 1
+      m_IgnorePlatformSupport: 0
+      m_AndroidETC2FallbackOverride: 0
+      m_ForceMaximumCompressionQuality_BC6H_BC7: 0
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 0
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: e6d9f9df51754024783c0144a837f578, type: 3}
+    - {fileID: 102900000, guid: b2550300155ae294aa0ee2be2f33ea7b, type: 3}
+    - {fileID: 102900000, guid: db03209540844784293609622ad9c535, type: 3}
+    bindAsDefault: 1
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - b9c3d390e696aa14d9c0d77410a27d12: -6647105266656077085
+    - 445baf8173da5ac439c1bb360bedc3f2: 8232955585521001742
+    - a369a84213fd02d4f949417c0e19d028: 6377607204234363975
+    - cc8dd76242c94e64a8ee56379b9e2c3d: 21300000
+    - 754be423731686044b63f5ecc7d8b7f8: 210459278251822125
+    - 010a6e5305fa7004f89c5d317b7b47d4: 21300000
+    - 378fc1b46969b584eb9e8381cab5cc0e: -3084279778283004707
+    - 20577a0696d2c0247a0156d6adf445b8: 21300000
+    - 1231e817c10a9d14c9a08fb5ab21db12: 7551399227437089549
+    - f3d9da288abbe5544bcec923067c1bb2: 21300000
+    - 97290cd85a7e0da469a3785eaa20c94f: 21300000
+    - 76cfef2995e52d84ea3365fc3f53b589: 21300000
+    - 5339b9492cbaf294e9a680abde3f37cf: 8481061059192034844
+    - ced50e6998b39014fb4bca9553414387: -4277273582716699506
+    - 308f2d4a6a3401b4380b7590c3c72a79: 1967562824745125695
+    - c86a97aaa7fecf24f9e12d844254bd01: 21300000
+    - aa3438aa1d398674d8b1a32c1176337f: 2947762053931938555
+    - 5b56d9fa0e8bd6e409ed188db38a692c: 21300000
+    - 590d490b2b69c6b4a9fd65144443799c: 1863986464299915612
+    - 91639c1b698dda74da0015e565ce29cb: 21300000
+    - 57f0373cdb738354bac81c4342f0b21b: 21300000
+    - e288babe51c1fd145b388283e3bdcf7c: 21300000
+    - 37e90fce46142da41a2cd49d784a220d: 21300000
+    - ac9e120fcff33a8479712f87fc877d11: -6273392592850359766
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: -6647105266656077085, guid: b9c3d390e696aa14d9c0d77410a27d12, type: 3}
+  - {fileID: 8232955585521001742, guid: 445baf8173da5ac439c1bb360bedc3f2, type: 3}
+  - {fileID: 6377607204234363975, guid: a369a84213fd02d4f949417c0e19d028, type: 3}
+  - {fileID: 21300000, guid: cc8dd76242c94e64a8ee56379b9e2c3d, type: 3}
+  - {fileID: 210459278251822125, guid: 754be423731686044b63f5ecc7d8b7f8, type: 3}
+  - {fileID: 21300000, guid: 010a6e5305fa7004f89c5d317b7b47d4, type: 3}
+  - {fileID: -3084279778283004707, guid: 378fc1b46969b584eb9e8381cab5cc0e, type: 3}
+  - {fileID: 21300000, guid: 20577a0696d2c0247a0156d6adf445b8, type: 3}
+  - {fileID: 7551399227437089549, guid: 1231e817c10a9d14c9a08fb5ab21db12, type: 3}
+  - {fileID: 21300000, guid: f3d9da288abbe5544bcec923067c1bb2, type: 3}
+  - {fileID: 21300000, guid: 97290cd85a7e0da469a3785eaa20c94f, type: 3}
+  - {fileID: 21300000, guid: 76cfef2995e52d84ea3365fc3f53b589, type: 3}
+  - {fileID: 8481061059192034844, guid: 5339b9492cbaf294e9a680abde3f37cf, type: 3}
+  - {fileID: -4277273582716699506, guid: ced50e6998b39014fb4bca9553414387, type: 3}
+  - {fileID: 1967562824745125695, guid: 308f2d4a6a3401b4380b7590c3c72a79, type: 3}
+  - {fileID: 21300000, guid: c86a97aaa7fecf24f9e12d844254bd01, type: 3}
+  - {fileID: 2947762053931938555, guid: aa3438aa1d398674d8b1a32c1176337f, type: 3}
+  - {fileID: 21300000, guid: 5b56d9fa0e8bd6e409ed188db38a692c, type: 3}
+  - {fileID: 1863986464299915612, guid: 590d490b2b69c6b4a9fd65144443799c, type: 3}
+  - {fileID: 21300000, guid: 91639c1b698dda74da0015e565ce29cb, type: 3}
+  - {fileID: 21300000, guid: 57f0373cdb738354bac81c4342f0b21b, type: 3}
+  - {fileID: 21300000, guid: e288babe51c1fd145b388283e3bdcf7c, type: 3}
+  - {fileID: 21300000, guid: 37e90fce46142da41a2cd49d784a220d, type: 3}
+  - {fileID: -6273392592850359766, guid: ac9e120fcff33a8479712f87fc877d11, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - pause-container-large_0
+  - medium-purple-medium_0
+  - medium-pink-medium_0
+  - laserBlue08
+  - background-1-large_0
+  - Handle_Plain
+  - medium-blue-medium_0
+  - cross-32
+  - shop-item-container-large_0
+  - enemyBlue3
+  - laserBlue05
+  - laserGreen09
+  - medium-yellow-medium_0
+  - background-overlay-medium_0
+  - circle-button-blank-extra-large_0
+  - meteorGrey_big1
+  - setting-container-extra-large_0
+  - AllAxis_Outline
+  - pause-container-medium_0
+  - laserBlue09
+  - ufoYellow
+  - meteorGrey_big3
+  - pause-256
+  - victory-defeat-container-medium_0
+  m_RenderDataMap: {}
+  m_Tag: New Sprite Atlas
+  m_IsVariant: 0

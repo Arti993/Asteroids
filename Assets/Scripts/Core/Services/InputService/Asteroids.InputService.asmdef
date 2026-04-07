@@ -1,0 +1,7 @@
+{
+	"name": "Asteroids.InputService",
+	"references": [
+		"GUID:55b9a94499a13e34d890be7bd47587cd",
+		"GUID:f51ebe6a0ceec4240a699833d6309b23"
+	]
+}

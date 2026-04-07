@@ -1,0 +1,16 @@
+{
+  "ufoPrefabResourcePath": "GamePrefabs/Ufo",
+  "rocketPrefabResourcePath": "GamePrefabs/UfoRocket",
+  "poolSize": 4,
+  "rocketPoolSize": 6,
+  "maxHealth": 5,
+  "contactDamage": 10,
+  "contactDamageTargetLayerMask": 1024,
+  "spawnBandScale": 0.4,
+  "verticalAmplitude": 0.55,
+  "verticalFrequency": 3,
+  "rocketFireIntervalSeconds": 2,
+  "rocketSpeed": 4,
+  "rocketDamage": 10,
+  "rocketMaxDistance": 50
+}

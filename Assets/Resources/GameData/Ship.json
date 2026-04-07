@@ -1,0 +1,11 @@
+{
+  "shipPrefabResourcePath": "GamePrefabs/Ship",
+  "thrustEffectPrefabResourcePath": "GamePrefabs/ShipThrustEffect",
+  "spawnPosition": { "x": 0, "y": 0, "z": 0 },
+  "motorAcceleration": 6,
+  "maxMotorSpeed": 4,
+  "rotationSpeedDegreesPerSecond": 200,
+  "maxHealth": 5,
+  "initialLives": 5,
+  "respawnInvulnerabilitySeconds": 3
+}

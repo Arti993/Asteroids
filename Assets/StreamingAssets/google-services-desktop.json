@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "71649230374",
+    "project_id": "asteroidsspacegame",
+    "storage_bucket": "asteroidsspacegame.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:71649230374:android:f328f471f5d8684f0370e7",
+        "android_client_info": {
+          "package_name": "com.SusaGames.Asteroids"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDKnkYk_p-P4zDX1CsLK54coftWDO9930E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

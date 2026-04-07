@@ -1,0 +1,10 @@
+{
+  "initialAsteroidsPerWave": 3,
+  "initialUfosPerWave": 1,
+  "bigAsteroidSpeed": 1,
+  "smallAsteroidSpeed": 2,
+  "ufoSpeed": 1.5,
+  "speedIncreasePercent": 8,
+  "asteroidCountIncrease": 1,
+  "ufoCountIncrease": 1
+}

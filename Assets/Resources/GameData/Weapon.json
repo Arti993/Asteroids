@@ -1,0 +1,13 @@
+{
+  "rocketPrefabResourcePath": "GamePrefabs/Rocket",
+  "rocketSpeed": 15,
+  "rocketDamage": 10,
+  "rocketFireIntervalSeconds": 0.3,
+  "rocketMaxDistance": 50,
+  "rocketPoolSize": 6,
+  "laserPrefabResourcePath": "GamePrefabs/Laser",
+  "laserDamage": 10,
+  "laserRechargeSeconds": 10,
+  "laserPoolSize": 3,
+  "damageLayerMask": 823
+}

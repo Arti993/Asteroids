@@ -1,0 +1,5 @@
+[build]
+  publish = "Builds/WebGL"
+
+[build.processing]
+  skip_processing = false

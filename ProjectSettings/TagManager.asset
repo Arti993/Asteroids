@@ -1,0 +1,61 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!78 &1
+TagManager:
+  serializedVersion: 2
+  tags: []
+  layers:
+  - Default
+  - TransparentFX
+  - Ignore Raycast
+  - 
+  - Water
+  - UI
+  - 
+  - 
+  - Asteroid
+  - Ufo
+  - Player
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  - 
+  m_SortingLayers:
+  - name: Default
+    uniqueID: 0
+    locked: 0
+  - name: Background
+    uniqueID: 2299915413
+    locked: 0
+  - name: Explosion
+    uniqueID: 3474101391
+    locked: 0
+  - name: Projectiles
+    uniqueID: 500182897
+    locked: 0
+  - name: Ship
+    uniqueID: 755564117
+    locked: 0
+  - name: Asteroids
+    uniqueID: 2828360235
+    locked: 0
+  - name: Ufo
+    uniqueID: 2966576961
+    locked: 0

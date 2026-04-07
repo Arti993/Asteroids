@@ -1,0 +1,10 @@
+{
+  "asteroidPrefabResourcePath": "GamePrefabs/AsteroidBig",
+  "asteroidMiniPrefabResourcePath": "GamePrefabs/AsteroidMini",
+  "bigExplosionPrefabResourcePath": "GamePrefabs/ExplosionBig",
+  "miniExplosionPrefabResourcePath": "GamePrefabs/ExplosionMini",
+  "asteroidMiniPoolSize": 30,
+  "maxHealth": 10,
+  "contactDamage": 10,
+  "contactDamageTargetLayerMask": 1024
+}

@@ -1,0 +1,7 @@
+{
+  "entries": [
+    { "scoreType": "BigAsteroid", "points": 10 },
+    { "scoreType": "SmallAsteroid", "points": 5 },
+    { "scoreType": "Ufo", "points": 20 }
+  ]
+}
