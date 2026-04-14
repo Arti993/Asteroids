@@ -1,6 +1,8 @@
 using Asteroids.Gameplay.Damage;
 using Asteroids.Gameplay.Viewport;
+using Asteroids.Core.Services.CameraProvider;
 using UnityEngine;
+using Zenject;
 
 namespace Asteroids.Gameplay.Enemies.Ufos
 {
@@ -17,11 +19,18 @@ namespace Asteroids.Gameplay.Enemies.Ufos
         private bool _wrapEnabled;
         private Transform _cachedTransform;
         private Camera _cachedCamera;
+        private ICameraProvider _cameraProvider;
+
+        [Inject]
+        private void Construct(ICameraProvider cameraProvider)
+        {
+            _cameraProvider = cameraProvider;
+        }
 
         private void Awake()
         {
             _cachedTransform = transform;
-            _cachedCamera = ViewportWrapUtility.ResolveCamera(_cachedCamera);
+            _cachedCamera = _cameraProvider.MainCamera;
         }
 
         public void Initialize(float speedAlongX, float verticalAmplitude, float verticalFrequency)
@@ -47,7 +56,10 @@ namespace Asteroids.Gameplay.Enemies.Ufos
             position.y = _baseY + Mathf.Sin(_phase) * _verticalAmplitude;
             _cachedTransform.position = position;
 
-            _cachedCamera = ViewportWrapUtility.ResolveCamera(_cachedCamera);
+            if (_cachedCamera == null)
+            {
+                _cachedCamera = _cameraProvider.MainCamera;
+            }
 
             if (_cachedCamera == null)
             {

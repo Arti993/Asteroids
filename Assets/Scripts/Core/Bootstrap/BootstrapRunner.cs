@@ -27,7 +27,7 @@ namespace Asteroids.Core.Bootstrap
             StartBootAsync().Forget();
         }
 
-        private async UniTaskVoid StartBootAsync()
+        private async UniTask StartBootAsync()
         {
             await UniTask.NextFrame();
 

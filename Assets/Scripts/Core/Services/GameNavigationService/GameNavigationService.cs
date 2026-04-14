@@ -1,6 +1,7 @@
 using Asteroids.Core.Services.Advertising;
 using Asteroids.Core.Services.GameStatesService;
 using Asteroids.Core.Services.SceneLoadingService;
+using Asteroids.Core.Signals;
 using Cysharp.Threading.Tasks;
 using Zenject;
 
@@ -11,15 +12,18 @@ namespace Asteroids.Core.Services.GameNavigationService
         private readonly IGameStateService _gameStateService;
         private readonly ISceneLoadingService _sceneLoadingService;
         private readonly IRestartInterstitialCoordinator _restartInterstitialCoordinator;
+        private readonly SignalBus _signalBus;
 
         public GameNavigationService(
             IGameStateService gameStateService,
             ISceneLoadingService sceneLoadingService,
-            IRestartInterstitialCoordinator restartInterstitialCoordinator)
+            IRestartInterstitialCoordinator restartInterstitialCoordinator,
+            SignalBus signalBus)
         {
             _gameStateService = gameStateService;
             _sceneLoadingService = sceneLoadingService;
             _restartInterstitialCoordinator = restartInterstitialCoordinator;
+            _signalBus = signalBus;
         }
 
         public async UniTask GoToMainMenuAsync()
@@ -37,6 +41,7 @@ namespace Asteroids.Core.Services.GameNavigationService
 
         public async UniTask StartGameFromMenuAsync()
         {
+            _signalBus.Fire(new CloseWindowSignal(WindowId.MainMenu));
             await _gameStateService.EnterStateAsync(GameState.Gameplay);
         }
 

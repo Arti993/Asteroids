@@ -1,5 +1,6 @@
 using Asteroids.Gameplay.Damage;
 using Asteroids.Gameplay.Viewport;
+using Asteroids.Core.Services.CameraProvider;
 using UnityEngine;
 using Zenject;
 
@@ -18,22 +19,24 @@ namespace Asteroids.Gameplay.Enemies.Asteroids
         private Camera _cachedCamera;
         private AsteroidBounce _bounce;
         private IAsteroidPhysicsStepCoordinator _coordinator;
+        private ICameraProvider _cameraProvider;
 
         public Vector3 WorldVelocity => _velocity;
 
         public bool IsAsteroidBounceSuppressed => Time.time < _asteroidBounceSuppressedUntilTime;
 
         [Inject]
-        private void Construct(IAsteroidPhysicsStepCoordinator coordinator)
+        private void Construct(IAsteroidPhysicsStepCoordinator coordinator, ICameraProvider cameraProvider)
         {
             _coordinator = coordinator;
+            _cameraProvider = cameraProvider;
         }
 
         private void Awake()
         {
             _rigidbody = GetComponent<Rigidbody2D>();
             _cachedTransform = transform;
-            _cachedCamera = ViewportWrapUtility.ResolveCamera(_cachedCamera);
+            _cachedCamera = _cameraProvider.MainCamera;
             TryGetComponent(out _bounce);
         }
 
@@ -79,7 +82,11 @@ namespace Asteroids.Gameplay.Enemies.Asteroids
 
             _cachedTransform.position += _velocity * Time.fixedDeltaTime;
 
-            _cachedCamera = ViewportWrapUtility.ResolveCamera(_cachedCamera);
+            if (_cachedCamera == null)
+            {
+                _cachedCamera = _cameraProvider.MainCamera;
+            }
+
             if (_cachedCamera == null)
             {
                 SyncRigidbodyWithTransform();

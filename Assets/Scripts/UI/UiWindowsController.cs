@@ -1,11 +1,9 @@
 using System;
 using System.Collections.Generic;
-using Asteroids.Core.Constants;
 using Asteroids.Core.Signals;
 using Asteroids.UI.Views;
 using Cysharp.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Zenject;
 
 namespace Asteroids.UI
@@ -108,6 +106,7 @@ namespace Asteroids.UI
             if (view == null)
             {
                 Debug.LogWarning($"UI prefab for {windowId} does not implement IWindowView.");
+                UnityEngine.Object.Destroy(windowObject);
                 return false;
             }
 
@@ -128,11 +127,6 @@ namespace Asteroids.UI
 
         public async UniTask CloseWindowAsync(WindowId windowId)
         {
-            if (windowId == WindowId.MainMenu && SceneManager.GetActiveScene().name == SceneNames.MenuScene.ToString())
-            {
-                return;
-            }
-
             if (_windowInstances.TryGetValue(windowId, out IWindowView view) == false)
             {
                 return;

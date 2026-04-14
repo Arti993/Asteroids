@@ -1,11 +1,12 @@
 using Asteroids.Core.GameSession;
+using Asteroids.Core.Services;
 using Asteroids.Core.Spawning;
 using Asteroids.Data;
 using Asteroids.Gameplay.Damage;
+using Asteroids.Gameplay.Spawners;
 using Asteroids.Gameplay.Viewport;
 using System.Collections.Generic;
 using UnityEngine;
-using Zenject;
 
 namespace Asteroids.Gameplay.Enemies.Asteroids
 {
@@ -22,6 +23,7 @@ namespace Asteroids.Gameplay.Enemies.Asteroids
         private readonly EnemySpawnWaveValidator _enemySpawnWaveValidator;
         private readonly EnemyDeathHandler _enemyDeathHandler;
         private readonly IAsteroidMiniActiveRegistry _miniActiveRegistry;
+        private readonly IHealthDeathObserverFactory _healthDeathObserverFactory;
         private readonly List<AsteroidMovement> _activeBigAsteroids = new List<AsteroidMovement>();
 
         public AsteroidSpawner(
@@ -31,11 +33,12 @@ namespace Asteroids.Gameplay.Enemies.Asteroids
             EffectsService effectsService,
             EnemySpawnWaveValidator enemySpawnWaveValidator,
             EnemyDeathHandler enemyDeathHandler,
+            IHealthDeathObserverFactory healthDeathObserverFactory,
             IAsteroidMiniActiveRegistry miniActiveRegistry,
-            [Inject(Id = SpawnerId.AsteroidBig)] ISpawner<AsteroidMovement> asteroidBigSpawner,
-            [Inject(Id = SpawnerId.AsteroidMini)] ISpawner<AsteroidMovement> asteroidMiniSpawner,
-            [Inject(Id = SpawnerId.AsteroidBigExplosion)] ISpawner<PooledParticleEffect> bigExplosionSpawner,
-            [Inject(Id = SpawnerId.AsteroidMiniExplosion)] ISpawner<PooledParticleEffect> miniExplosionSpawner)
+            AsteroidBigSpawner asteroidBigSpawner,
+            AsteroidMiniSpawner asteroidMiniSpawner,
+            AsteroidBigExplosionSpawner bigExplosionSpawner,
+            AsteroidMiniExplosionSpawner miniExplosionSpawner)
         {
             _asteroidConfig = asteroidConfig;
             _enemyActivityTracker = enemyActivityTracker;
@@ -43,6 +46,7 @@ namespace Asteroids.Gameplay.Enemies.Asteroids
             _effectsService = effectsService;
             _enemySpawnWaveValidator = enemySpawnWaveValidator;
             _enemyDeathHandler = enemyDeathHandler;
+            _healthDeathObserverFactory = healthDeathObserverFactory;
             _miniActiveRegistry = miniActiveRegistry;
             _asteroidBigSpawner = asteroidBigSpawner;
             _asteroidMiniSpawner = asteroidMiniSpawner;
@@ -152,10 +156,18 @@ namespace Asteroids.Gameplay.Enemies.Asteroids
                     _asteroidConfig.ContactDamage,
                     _asteroidConfig.ContactDamageTargetLayerMask);
 
+                movement.TryGetComponent(out AsteroidBigSplitOnDestroyed splitOnDestroyed);
+
                 if (movement.TryGetComponent(out Health health))
                 {
                     health.SetMaxHealth(_asteroidConfig.MaxHealth);
-                    health.SetOnDiedCallback(() =>
+
+                    if (splitOnDestroyed != null)
+                    {
+                        splitOnDestroyed.Initialize(_asteroidConfig, smallMoveSpeed);
+                    }
+
+                    HealthDeathObserver deathObserver = _healthDeathObserverFactory.Create(health, () =>
                     {
                         _enemyDeathHandler.HandleDeath(
                             EnemyScoreType.BigAsteroid,
@@ -164,9 +176,9 @@ namespace Asteroids.Gameplay.Enemies.Asteroids
                             _bigExplosionSpawner,
                             () => _activeBigAsteroids.Remove(movement));
                     });
+                    deathObserver.Subscribe();
                 }
-
-                if (movement.TryGetComponent(out AsteroidBigSplitOnDestroyed splitOnDestroyed))
+                else if (splitOnDestroyed != null)
                 {
                     splitOnDestroyed.Initialize(_asteroidConfig, smallMoveSpeed);
                 }

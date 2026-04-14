@@ -1,9 +1,9 @@
 using System;
 using Asteroids.Core.GameSession;
+using Asteroids.Core.Services;
 using Asteroids.Core.Services.ScoreService;
 using Asteroids.Core.Spawning;
 using Asteroids.Data;
-using Asteroids.Gameplay.Enemies.Asteroids;
 using UnityEngine;
 
 namespace Asteroids.Gameplay.Enemies

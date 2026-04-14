@@ -1,6 +1,8 @@
 using System;
 using Asteroids.Gameplay.Damage;
+using Asteroids.Core.Services.CameraProvider;
 using UnityEngine;
+using Zenject;
 
 namespace Asteroids.Gameplay.Weapons
 {
@@ -19,6 +21,13 @@ namespace Asteroids.Gameplay.Weapons
         private Action _release;
         private Vector3 _previousPosition;
         private Camera _cachedCamera;
+        private ICameraProvider _cameraProvider;
+
+        [Inject]
+        private void Construct(ICameraProvider cameraProvider)
+        {
+            _cameraProvider = cameraProvider;
+        }
 
         public void Initialize(
             Vector3 direction,
@@ -30,23 +39,15 @@ namespace Asteroids.Gameplay.Weapons
             Action release)
         {
             _direction = direction.normalized;
-
             _speed = speed;
-
             _damage = damage;
-
             _maxDistance = maxDistance;
             _damageLayerMask = damageLayerMask;
-
             _ownerTransform = ownerTransform;
-
             _release = release;
-
             _travelDistance = 0f;
-
             _previousPosition = transform.position;
-
-            _cachedCamera = Camera.main;
+            _cachedCamera = _cameraProvider.MainCamera;
         }
 
         private void Update()
@@ -126,7 +127,7 @@ namespace Asteroids.Gameplay.Weapons
         {
             if (_cachedCamera == null)
             {
-                _cachedCamera = Camera.main;
+                _cachedCamera = _cameraProvider.MainCamera;
 
                 if (_cachedCamera == null)
 
@@ -151,6 +152,7 @@ namespace Asteroids.Gameplay.Weapons
         private bool CanDamageLayer(int layer)
         {
             int layerMask = 1 << layer;
+            
             return (_damageLayerMask.value & layerMask) != 0;
         }
 

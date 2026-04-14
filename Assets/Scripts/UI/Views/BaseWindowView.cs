@@ -92,7 +92,7 @@ namespace Asteroids.UI.Views
             Disposables = null;
         }
 
-        private async UniTaskVoid RunProtectedClickAsync(Button button, Action onClick)
+        private async UniTask RunProtectedClickAsync(Button button, Action onClick)
         {
             if (button == null)
             {

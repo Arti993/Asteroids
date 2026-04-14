@@ -1,9 +1,10 @@
 using UnityEngine;
+using Asteroids.Core.Services;
 
 namespace Asteroids.Gameplay.Damage
 {
     [RequireComponent(typeof(Collider2D))]
-    public class TriggerContactDamage : MonoBehaviour
+    public class TriggerContactDamage : MonoBehaviour, IContactDamageReceiver
     {
         private LayerMask _targetLayerMask;
         private float _damage;
@@ -16,6 +17,11 @@ namespace Asteroids.Gameplay.Damage
             _targetLayerMask = targetLayerMask;
             _ownerTransform = ownerTransform;
             _isInitialized = true;
+        }
+
+        public void InitializeContactDamage(float damage, LayerMask targetLayerMask)
+        {
+            Initialize(damage, targetLayerMask);
         }
 
         private void OnTriggerEnter2D(Collider2D other)

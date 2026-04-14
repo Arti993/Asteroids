@@ -52,12 +52,12 @@ namespace Asteroids.UI.ViewModels
             ExitToMenuAsync().Forget();
         }
 
-        private async UniTaskVoid RestartAsync()
+        private async UniTask RestartAsync()
         {
             await _gameNavigationService.RestartGameplayAsync();
         }
 
-        private async UniTaskVoid ExitToMenuAsync()
+        private async UniTask ExitToMenuAsync()
         {
             await _gameNavigationService.GoToMainMenuAsync();
         }

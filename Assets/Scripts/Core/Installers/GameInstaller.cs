@@ -1,14 +1,16 @@
-using GameFactories = Asteroids.Core.Factories;
 using Asteroids.Core.Bootstrap;
+using GameFactories = Asteroids.Core.Factories;
+using Asteroids.Core.Services.GameplayEntry;
 using Asteroids.Core.Spawning;
 using Asteroids.Core.Services.PlayerLivesService;
 using Asteroids.Core.Signals;
 using Asteroids.Data;
-using Asteroids.Gameplay.Enemies.Asteroids;
 using Asteroids.Gameplay.Enemies;
+using Asteroids.Gameplay.Enemies.Asteroids;
 using Asteroids.Gameplay.Enemies.Ufos;
-using Asteroids.Gameplay.Ship;
 using Asteroids.Gameplay.Signals;
+using Asteroids.Gameplay.Ship;
+using Asteroids.Gameplay.Spawners;
 using Asteroids.UI;
 using Asteroids.UI.Models;
 using Asteroids.UI.ViewModels;
@@ -21,30 +23,34 @@ namespace Asteroids.Core.Installers
     {
         public override void InstallBindings()
         {
+            BindShipSpawners();
+            BindGameplayServices();
+            BindUiModels();
+            DeclareGameplaySignals();
+        }
+
+        private void BindShipSpawners()
+        {
             Container.Bind<GameFactories.IFactory<ReactiveMotorShipMovement>>()
                 .FromMethod(CreateShipMovementPrefabFactory)
                 .AsSingle();
 
-            Container.Bind<ISpawner<ReactiveMotorShipMovement>>()
-                .WithId(SpawnerId.ShipMovementPrefab)
-                .FromMethod(CreateShipMovementSpawner)
+            Container.Bind<ShipMovementSpawner>()
+                .FromMethod(context => new ShipMovementSpawner(CreateShipMovementSpawner(context)))
                 .AsSingle();
+        }
 
+        private void BindGameplayServices()
+        {
             Container.BindInterfacesTo<GameplayBootstrap>().AsSingle();
             Container.Bind<AsteroidSpawnPositionService>().AsSingle();
-            Container.Bind<EnemyDeathHandler>().AsSingle();
             Container.Bind<UfoSpawnPositionService>().AsSingle();
             Container.Bind<AsteroidSpawner>().AsSingle();
-            Container.Bind<IEnemyWaveSpawner>()
-                .WithId(EnemyWaveSpawnerId.Asteroids)
-                .To<AsteroidSpawner>()
-                .FromResolve();
             Container.BindInterfacesAndSelfTo<UfoSpawner>().AsSingle();
-            Container.Bind<IEnemyWaveSpawner>()
-                .WithId(EnemyWaveSpawnerId.Ufos)
-                .To<UfoSpawner>()
-                .FromResolve();
-            Container.BindInterfacesTo<EnemyWaveCycleService>().AsSingle();
+            Container.Bind<EnemyWaveRespawnTimer>().AsSingle();
+            Container.Bind<EnemyWaveProgressionService>().AsSingle();
+            Container.Bind<EnemyWaveSpawnService>().AsSingle();
+            Container.BindInterfacesTo<EnemyWaveLifecycleService>().AsSingle();
             Container.BindInterfacesAndSelfTo<ShipSpawner>().AsSingle();
             Container.Bind<IPlayerLivesService>().To<PlayerLivesService>().AsSingle();
             Container.BindInterfacesTo<ShipLivesLifecycleHandler>().AsSingle();
@@ -52,7 +58,10 @@ namespace Asteroids.Core.Installers
             Container.BindInterfacesTo<ShipTelemetryPublisher>().AsSingle();
             Container.BindInterfacesTo<HudTelemetryUpdater>().AsSingle();
             Container.BindInterfacesTo<GameOverTelemetryUpdater>().AsSingle();
+        }
 
+        private void BindUiModels()
+        {
             Container.BindInterfacesAndSelfTo<HudWindowModel>().AsSingle();
             Container.Bind<HudWindowViewModel>().AsSingle();
             Container.Bind<PauseWindowModel>().AsSingle();
@@ -63,7 +72,10 @@ namespace Asteroids.Core.Installers
             Container.Bind<ControlsWindowViewModel>().AsSingle();
             Container.Bind<GameOverWindowModel>().AsSingle();
             Container.Bind<GameOverWindowViewModel>().AsSingle();
+        }
 
+        private void DeclareGameplaySignals()
+        {
             Container.DeclareSignal<PlayerDiedSignal>();
             Container.DeclareSignal<ShipSpawnedSignal>();
             Container.DeclareSignal<WaveCountdownUpdatedSignal>().OptionalSubscriber();

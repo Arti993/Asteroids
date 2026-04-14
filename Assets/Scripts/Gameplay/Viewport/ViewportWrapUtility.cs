@@ -4,16 +4,6 @@ namespace Asteroids.Gameplay.Viewport
 {
     public static class ViewportWrapUtility
     {
-        public static Camera ResolveCamera(Camera cachedCamera)
-        {
-            if (cachedCamera != null)
-            {
-                return cachedCamera;
-            }
-
-            return Camera.main;
-        }
-
         public static bool UpdateWrapStateAndApply(Transform transform, Camera camera, ref bool wrapEnabled)
         {
             if (transform == null || camera == null)

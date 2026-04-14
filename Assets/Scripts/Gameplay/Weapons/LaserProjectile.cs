@@ -134,7 +134,7 @@ namespace Asteroids.Gameplay.Weapons
             SetVisual(AlphaStart);
         }
 
-        private async UniTaskVoid LifeCycle(CancellationToken token)
+        private async UniTask LifeCycle(CancellationToken token)
         {
             float startTime = Time.time;
             float endTime = startTime + LifetimeSeconds;

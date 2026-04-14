@@ -1,9 +1,17 @@
+using Asteroids.Core.Services.CameraProvider;
 using UnityEngine;
 
 namespace Asteroids.Gameplay.Enemies
 {
     public class EnemySpawnWaveValidator
     {
+        private readonly ICameraProvider _cameraProvider;
+
+        public EnemySpawnWaveValidator(ICameraProvider cameraProvider)
+        {
+            _cameraProvider = cameraProvider;
+        }
+
         public bool TryValidate(
             bool canSpawnByDependencies,
             Transform shipTransform,
@@ -45,7 +53,7 @@ namespace Asteroids.Gameplay.Enemies
                 return false;
             }
 
-            camera = Camera.main;
+            camera = _cameraProvider.MainCamera;
 
             if (camera == null)
             {

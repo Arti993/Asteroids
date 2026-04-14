@@ -21,8 +21,6 @@ namespace Asteroids.UI.Views
 
         protected override void BindEvents()
         {
-            TryResolveWaveCountdownText();
-
             ViewModel.Position
                 .Subscribe(position => _positionText.text = $"Position: {position.x:0.0}, {position.y:0.0}")
                 .AddTo(Disposables);
@@ -76,31 +74,6 @@ namespace Asteroids.UI.Views
                     _waveCountdownText.text = data.message;
                 })
                 .AddTo(Disposables);
-        }
-
-        private void TryResolveWaveCountdownText()
-        {
-            if (_waveCountdownText != null)
-            {
-                return;
-            }
-
-            TMP_Text[] texts = GetComponentsInChildren<TMP_Text>(true);
-            for (int i = 0; i < texts.Length; i++)
-            {
-                TMP_Text text = texts[i];
-                if (text == null)
-                {
-                    continue;
-                }
-
-                if (text.name.IndexOf("wave", System.StringComparison.OrdinalIgnoreCase) >= 0
-                    || text.name.IndexOf("countdown", System.StringComparison.OrdinalIgnoreCase) >= 0)
-                {
-                    _waveCountdownText = text;
-                    break;
-                }
-            }
         }
 
         private void UpdatePlayerLivesDisplay(int lives)

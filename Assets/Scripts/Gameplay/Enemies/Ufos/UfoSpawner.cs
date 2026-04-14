@@ -1,9 +1,10 @@
 using System;
 using Asteroids.Core.GameSession;
+using Asteroids.Core.Services;
 using Asteroids.Core.Spawning;
 using Asteroids.Data;
 using Asteroids.Gameplay.Damage;
-using Asteroids.Gameplay.Enemies.Asteroids;
+using Asteroids.Gameplay.Spawners;
 using Asteroids.Gameplay.Signals;
 using System.Collections.Generic;
 using Asteroids.Gameplay.Weapons;
@@ -24,6 +25,7 @@ namespace Asteroids.Gameplay.Enemies.Ufos
         private readonly ISpawner<PooledParticleEffect> _explosionSpawner;
         private readonly IEnemyActivityTracker _enemyActivityTracker;
         private readonly EnemyDeathHandler _enemyDeathHandler;
+        private readonly IHealthDeathObserverFactory _healthDeathObserverFactory;
         private readonly List<UfoMovement> _activeUfos = new List<UfoMovement>();
 
         public UfoSpawner(
@@ -33,10 +35,11 @@ namespace Asteroids.Gameplay.Enemies.Ufos
             EffectsService effectsService,
             EnemySpawnWaveValidator enemySpawnWaveValidator,
             EnemyDeathHandler enemyDeathHandler,
-            [InjectOptional] UfoConfig ufoConfig,
-            [InjectOptional(Id = SpawnerId.Ufo)] ISpawner<UfoMovement> ufoSpawner,
-            [InjectOptional(Id = SpawnerId.UfoRocket)] ISpawner<RocketProjectile> rocketSpawner,
-            [InjectOptional(Id = SpawnerId.AsteroidBigExplosion)] ISpawner<PooledParticleEffect> explosionSpawner)
+            IHealthDeathObserverFactory healthDeathObserverFactory,
+            UfoConfig ufoConfig,
+            UfoMovementSpawner ufoSpawner,
+            UfoRocketSpawner rocketSpawner,
+            AsteroidBigExplosionSpawner explosionSpawner)
         {
             _signalBus = signalBus;
             _enemyActivityTracker = enemyActivityTracker;
@@ -44,6 +47,7 @@ namespace Asteroids.Gameplay.Enemies.Ufos
             _effectsService = effectsService;
             _enemySpawnWaveValidator = enemySpawnWaveValidator;
             _enemyDeathHandler = enemyDeathHandler;
+            _healthDeathObserverFactory = healthDeathObserverFactory;
             _ufoConfig = ufoConfig;
             _ufoSpawner = ufoSpawner;
             _rocketSpawner = rocketSpawner;
@@ -112,7 +116,7 @@ namespace Asteroids.Gameplay.Enemies.Ufos
                 if (ufoMovement.TryGetComponent(out Health health))
                 {
                     health.SetMaxHealth(_ufoConfig.MaxHealth);
-                    health.SetOnDiedCallback(() =>
+                    HealthDeathObserver deathObserver = _healthDeathObserverFactory.Create(health, () =>
                     {
                         _enemyDeathHandler.HandleDeath(
                             EnemyScoreType.Ufo,
@@ -121,6 +125,7 @@ namespace Asteroids.Gameplay.Enemies.Ufos
                             _explosionSpawner,
                             () => _activeUfos.Remove(ufoMovement));
                     });
+                    deathObserver.Subscribe();
                 }
 
                 _activeUfos.Add(ufoMovement);

@@ -1,6 +1,7 @@
 using System;
 using Asteroids.Core.Services.PlayerLivesService;
 using Asteroids.Core.Spawning;
+using Asteroids.Gameplay.Spawners;
 using Asteroids.Gameplay.Damage;
 using Asteroids.Gameplay.Signals;
 using UnityEngine;
@@ -13,20 +14,24 @@ namespace Asteroids.Gameplay.Ship
         private readonly IPlayerLivesService _playerLivesService;
         private readonly ShipSpawner _shipSpawner;
         private readonly SignalBus _signalBus;
-        private readonly ISpawner<PooledParticleEffect> _shipExplosionSpawner;
+        private readonly ShipExplosionSpawner _shipExplosionSpawner;
+        private readonly IHealthDeathObserverFactory _healthDeathObserverFactory;
 
         private Health _trackedShipHealth;
+        private HealthDeathObserver _trackedShipDeathObserver;
 
         public ShipLivesLifecycleHandler(
             IPlayerLivesService playerLivesService,
             ShipSpawner shipSpawner,
             SignalBus signalBus,
-            [Inject(Id = SpawnerId.AsteroidBigExplosion)] ISpawner<PooledParticleEffect> shipExplosionSpawner)
+            ShipExplosionSpawner shipExplosionSpawner,
+            IHealthDeathObserverFactory healthDeathObserverFactory)
         {
             _playerLivesService = playerLivesService;
             _shipSpawner = shipSpawner;
             _signalBus = signalBus;
             _shipExplosionSpawner = shipExplosionSpawner;
+            _healthDeathObserverFactory = healthDeathObserverFactory;
         }
 
         public void Initialize()
@@ -47,7 +52,8 @@ namespace Asteroids.Gameplay.Ship
 
             if (_trackedShipHealth != null)
             {
-                _trackedShipHealth.Died += OnShipDied;
+                _trackedShipDeathObserver = _healthDeathObserverFactory.Create(_trackedShipHealth, OnShipDied);
+                _trackedShipDeathObserver.Subscribe();
             }
         }
 
@@ -81,7 +87,8 @@ namespace Asteroids.Gameplay.Ship
                 return;
             }
 
-            _trackedShipHealth.Died -= OnShipDied;
+            _trackedShipDeathObserver?.Unsubscribe();
+            _trackedShipDeathObserver = null;
             _trackedShipHealth = null;
         }
     }

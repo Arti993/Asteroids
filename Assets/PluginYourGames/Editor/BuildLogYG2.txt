@@ -1,0 +1,3 @@
+﻿Build path: C:/Users/Artem/Desktop/Assets Unity/BUILDS/newBuild
+Build number: 0
+PluginYG version: 2.009

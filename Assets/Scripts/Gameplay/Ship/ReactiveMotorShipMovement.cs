@@ -1,4 +1,5 @@
 using Asteroids.Core.Services.InputService;
+using Asteroids.Core.Services.CameraProvider;
 using Asteroids.Data;
 using Asteroids.Gameplay.Damage;
 using Asteroids.Gameplay.Viewport;
@@ -23,18 +24,23 @@ namespace Asteroids.Gameplay.Ship
         private ParticleSystem _thrustEffect;
         private Vector3 _velocity;
         private float _thrustInput;
+        private ICameraProvider _cameraProvider;
 
         [Inject]
-        private void Construct(ShipConfig shipConfig, IShipMovementInput movementInput)
+        private void Construct(
+            ShipConfig shipConfig,
+            IShipMovementInput movementInput,
+            ICameraProvider cameraProvider)
         {
             _shipConfig = shipConfig;
             _movementInput = movementInput;
+            _cameraProvider = cameraProvider;
         }
 
         private void Awake()
         {
             _cachedTransform = transform;
-            _cachedCamera = ViewportWrapUtility.ResolveCamera(_cachedCamera);
+            _cachedCamera = _cameraProvider.MainCamera;
             _thrustSpawnPoint = _turbinTransform != null ? _turbinTransform : _cachedTransform;
             EnsureThrustEffectInstance();
         }
@@ -67,7 +73,10 @@ namespace Asteroids.Gameplay.Ship
 
             _cachedTransform.position += _velocity * Time.fixedDeltaTime;
 
-            _cachedCamera = ViewportWrapUtility.ResolveCamera(_cachedCamera);
+            if (_cachedCamera == null)
+            {
+                _cachedCamera = _cameraProvider.MainCamera;
+            }
 
             if (_cachedCamera != null)
             {

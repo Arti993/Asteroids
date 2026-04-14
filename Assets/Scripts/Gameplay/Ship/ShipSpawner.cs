@@ -1,4 +1,5 @@
 using Asteroids.Core.Spawning;
+using Asteroids.Gameplay.Spawners;
 using Asteroids.Gameplay.Damage;
 using Asteroids.Gameplay.Signals;
 using Asteroids.Gameplay.Weapons;
@@ -18,7 +19,7 @@ namespace Asteroids.Gameplay.Ship
         public ShipSpawner(
             ShipConfig shipConfig,
             SignalBus signalBus,
-            [Inject(Id = SpawnerId.ShipMovementPrefab)] ISpawner<ReactiveMotorShipMovement> movementSpawner)
+            ShipMovementSpawner movementSpawner)
         {
             _shipConfig = shipConfig;
             _signalBus = signalBus;

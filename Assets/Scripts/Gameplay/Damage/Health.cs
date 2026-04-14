@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using Zenject;
 
 namespace Asteroids.Gameplay.Damage
 {
@@ -12,7 +13,7 @@ namespace Asteroids.Gameplay.Damage
         private float _currentHealth;
         private bool _isDead;
         private bool _isInvulnerable;
-        private Action _onDiedCallback;
+        private IHealthDeathPolicy _healthDeathPolicy;
 
         public event Action Died;
 
@@ -21,16 +22,18 @@ namespace Asteroids.Gameplay.Damage
             _currentHealth = _maxHealth;
         }
 
+        [Inject]
+        private void Construct(IHealthDeathPolicy healthDeathPolicy)
+        {
+            _healthDeathPolicy = healthDeathPolicy;
+        }
+
         public void SetMaxHealth(float maxHealth)
         {
             _maxHealth = Mathf.Max(0f, maxHealth);
             _currentHealth = _maxHealth;
             _isDead = false;
-        }
-
-        public void SetOnDiedCallback(Action onDiedCallback)
-        {
-            _onDiedCallback = onDiedCallback;
+            Died = null;
         }
 
         public void SetInvulnerable(bool isInvulnerable)
@@ -50,15 +53,12 @@ namespace Asteroids.Gameplay.Damage
             if (_currentHealth <= 0f && _isDead == false)
             {
                 _isDead = true;
-                Died?.Invoke();
-
-                if (_onDiedCallback != null)
+                Action onDied = Died;
+                onDied?.Invoke();
+                if (onDied == null)
                 {
-                    _onDiedCallback.Invoke();
-                }
-                else
-                {
-                    Destroy(gameObject);
+                    IHealthDeathPolicy healthDeathPolicy = _healthDeathPolicy ?? HealthDeathPolicy.Instance;
+                    healthDeathPolicy.HandleDeath(this);
                 }
             }
         }
